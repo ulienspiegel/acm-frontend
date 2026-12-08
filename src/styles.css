@@ -1,0 +1,70 @@
+:root {
+  font-family: system-ui, sans-serif;
+  color: #17292c;
+  background: #f4f8f7;
+  line-height: 1.5;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { max-width: 90rem; margin: auto; padding: 1.5rem; }
+h1, h2, p { margin: 0 0 .65rem; }
+button, input, textarea { font: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid #0064ab; outline-offset: 2px; }
+
+form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: .75rem;
+  margin: 1.25rem 0;
+  padding: 1rem;
+  background: white;
+  border: 1px solid #bccdcb;
+  border-radius: .65rem;
+}
+
+label { display: grid; gap: .25rem; }
+.artists { flex: 1 1 18rem; }
+textarea, input, button { border: 1px solid #849d9a; border-radius: .35rem; padding: .4rem .65rem; }
+textarea { resize: vertical; }
+.submit, .venue-pin { background: #05615c; color: white; }
+.submit { margin-top: 1.75rem; }
+.submit:disabled { opacity: .7; cursor: wait; }
+.error { color: #922626; }
+.date-errors { flex-basis: 100%; }
+.error:empty, [role="status"]:empty { display: none; }
+.notice, .detail { padding: .85rem; margin-bottom: .75rem; border-radius: .45rem; }
+.notice { background: #fff3cc; }
+.notice ul { margin-block: .35rem 0; }
+.detail { background: #e0efed; }
+.detail h3 { margin: 0 0 .35rem; }
+.detail article { margin-bottom: .75rem; }
+.detail a { display: inline-block; margin-right: .75rem; color: #064b75; }
+.view-switch { display: none; }
+.results { position: relative; display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 1rem; }
+.map, .list-panel { border: 1px solid #bccdcb; border-radius: .6rem; background: white; }
+.map { height: min(65vh, 42rem); min-height: 20rem; }
+.list-panel { padding: .75rem; max-height: max(20rem, min(65vh, 42rem)); overflow: auto; }
+.list-panel ol { list-style: none; padding: 0; margin: 0; }
+.list-panel li + li { margin-top: .5rem; }
+.list-panel button { display: grid; width: 100%; text-align: left; background: white; }
+button[aria-pressed="true"] { background: #d7efea; border-color: #05615c; }
+.venue-pin {
+  border: 2px solid white;
+  border-radius: 50%;
+  min-width: 2.25rem;
+  height: 2.25rem;
+  padding: 0 .25rem;
+  box-shadow: 0 1px 5px #17292c;
+}
+
+@media (max-width: 48rem) {
+  main { padding: .75rem; }
+  .results { display: block; }
+  .view-switch { display: flex; gap: .5rem; margin-bottom: .75rem; }
+  .show-map .list-panel { display: none; }
+  .show-list .map-panel { visibility: hidden; position: absolute; inset: 0 0 auto; }
+  .list-panel { max-height: none; }
+}
